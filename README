@@ -1,0 +1,57 @@
+## Descrção do projeto 
+Este projeto é um sistema escolar desenvolvido em Django para gerenciar Professores, Alunos e Aulas. O sistema conta com painel administrativo, formulários de cadastro, views e rotas configuradas. O projeto foi entregue com 8 erros intencionais que precisavam ser identificados, comentados e corrigidos.
+
+## Erros Encontrados
+
+# ERRO 01 — portal/models.py — Import ausente (timezone)
+
+O módulo timezone era utilizado como valor padrão em campos DateTimeField, mas nunca foi importado. Isso causava um NameError ao carregar o modelo.
+
+Correção: Adicionado from django.utils import timezone no topo do arquivo.
+
+# ERRO 02 — portal/models.py — Tipo de campo errado (matricula)
+
+O campo matricula do modelo Aluno estava declarado como IntegerField. Matrículas podem conter zeros à esquerda (ex: "0042"), que seriam perdidos em um campo inteiro.
+
+Correção: Alterado para CharField(max_length=20).
+
+# ERRO 03 — portal/views.py — Caminho do template errado
+
+A view index passava o caminho 'templates/portal/index.html'. Com APP_DIRS: True no settings, o Django já busca dentro da pasta templates/ automaticamente.
+
+Correção: Caminho corrigido para 'portal/index.html'.
+
+# ERRO 04 — portal/forms.py — Import relativo inválido
+
+O formulário importava o modelo com from models import Professor, que é um import relativo inválido no Django e causa ModuleNotFoundError.
+
+Correção: Alterado para from portal.models import Professor.
+
+# ERRO 05 — portal/admin.py — Campo inexistente no list_display
+
+O admin exibia o campo 'especialidade' na listagem de professores, nome que pertencia a um projeto médico anterior. No sistema escolar, o campo correto é 'disciplina'.
+
+Correção: Substituído 'especialidade' por 'disciplina' no list_display.
+
+# ERRO 06 — portal/urls.py — View inexistente referenciada
+
+A rota 'cadastro/' apontava para views.cadastro, mas essa função não existia em views.py, causando AttributeError ao importar as URLs.
+
+Correção: Criada a função cadastro em views.py ou removida a linha das URLs.
+
+# ERRO 07 — sistema/urls.py — Sintaxe inválida no urlpatterns
+
+O arquivo continha texto livre dentro do urlpatterns (preciso mostrar a página cadastro.html), que não é código Python válido, causando SyntaxError imediato ao iniciar o servidor.
+
+Correção: Substituído pelo código válido: path('cadastro/', include('portal.urls')).
+
+# ERRO 08 — sistema/settings.py — App não registrado no INSTALLED_APPS
+
+O app 'portal' estava ausente do INSTALLED_APPS. Sem esse registro, o Django ignora completamente o app — models, migrations, templates e admin não funcionam.
+
+Correção: Adicionado 'portal' à lista INSTALLED_APPS.
+
+
+# AUTOR
+** João Victor Almeida da Cunha **
+
